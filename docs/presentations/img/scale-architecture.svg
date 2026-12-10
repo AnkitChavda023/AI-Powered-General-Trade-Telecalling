@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#0f172a}
+      .s{font-size:12.5px;fill:#334155}
+      .band{font-size:14px;font-weight:700;letter-spacing:1px}
+      .lbl{font-size:12px;fill:#475569;font-style:italic}
+      .ln{stroke:#334155;stroke-width:2;fill:none}
+      .bx{fill:#fff;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1600" height="1060" fill="#ffffff"/>
+  <text x="800" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Production Architecture: 5 Lakh Outlets per Day</text>
+  <text x="800" y="62" text-anchor="middle" class="s">Stateless voice workers that scale horizontally, run in several Indian regions, and connect to many distributor systems through an integration hub</text>
+
+  <!-- capacity callout -->
+  <rect x="20" y="80" width="1560" height="70" rx="12" fill="#0f172a"/>
+  <text x="800" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Sizing: 5,00,000 outlets/day · ~7–8 lakh dial attempts · ~2.5 min avg connected call · ~12.5 lakh connected minutes/day</text>
+  <text x="800" y="132" text-anchor="middle" font-size="13.5" fill="#cbd5e1">~2,300 average concurrent calls over a 9-hour window · ~4,600 at the 17:00–19:00 peak (40% of retailers prefer it) · provision ~7,000 channels (1.5× headroom)</text>
+
+  <!-- PLAN -->
+  <rect x="20" y="170" width="370" height="560" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="36" y="194" class="band" fill="#1d4ed8">A · PLAN (nightly batch)</text>
+  <rect class="bx" stroke="#2563eb" x="40" y="210" width="330" height="80" rx="10"/>
+  <text x="205" y="238" text-anchor="middle" class="t">Source feeds</text>
+  <text x="205" y="258" text-anchor="middle" class="s">DMS secondary sales · inventory</text>
+  <text x="205" y="276" text-anchor="middle" class="s">SFA/CRM · outlet master · schemes</text>
+  <rect class="bx" stroke="#2563eb" x="40" y="315" width="330" height="80" rx="10"/>
+  <text x="205" y="343" text-anchor="middle" class="t">Lakehouse + Feature Store</text>
+  <text x="205" y="363" text-anchor="middle" class="s">per-outlet × SKU features: due-ness,</text>
+  <text x="205" y="381" text-anchor="middle" class="s">velocity, basket, answer-time stats</text>
+  <rect class="bx" stroke="#2563eb" x="40" y="420" width="330" height="90" rx="10"/>
+  <text x="205" y="448" text-anchor="middle" class="t">Planner + Recommendation Models</text>
+  <text x="205" y="468" text-anchor="middle" class="s">rules (v1) → propensity &amp; answer-time</text>
+  <text x="205" y="486" text-anchor="middle" class="s">models (v2) → bandit-tuned cross-sell (v3)</text>
+  <rect class="bx" stroke="#2563eb" x="40" y="535" width="330" height="90" rx="10"/>
+  <text x="205" y="563" text-anchor="middle" class="t">Call Plan per Region × Slot</text>
+  <text x="205" y="583" text-anchor="middle" class="s">prioritised queues · window balancing</text>
+  <text x="205" y="601" text-anchor="middle" class="s">pre-computed retailer briefs (Redis)</text>
+  <rect class="bx" stroke="#dc2626" x="40" y="645" width="330" height="70" rx="10"/>
+  <text x="205" y="672" text-anchor="middle" class="t">Consent &amp; DNC Registry</text>
+  <text x="205" y="692" text-anchor="middle" class="s">checked at plan time AND at dial time</text>
+  <path class="ln" d="M205,290 V311" marker-end="url(#a)"/>
+  <path class="ln" d="M205,395 V416" marker-end="url(#a)"/>
+  <path class="ln" d="M205,510 V531" marker-end="url(#a)"/>
+
+  <!-- VOICE -->
+  <rect x="410" y="170" width="780" height="560" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="426" y="194" class="band" fill="#0f766e">B · REAL-TIME VOICE PLANE (multi-region: Mumbai · Hyderabad · Delhi NCR)</text>
+
+  <rect class="bx" stroke="#0d9488" x="430" y="210" width="360" height="90" rx="10"/>
+  <text x="610" y="238" text-anchor="middle" class="t">Dialer / Campaign Engine</text>
+  <text x="610" y="258" text-anchor="middle" class="s">reads queue (Kafka) · paces per trunk</text>
+  <text x="610" y="276" text-anchor="middle" class="s">retry and callback scheduling · calling-hour rules</text>
+
+  <rect class="bx" stroke="#0d9488" x="810" y="210" width="360" height="90" rx="10"/>
+  <text x="990" y="238" text-anchor="middle" class="t">CPaaS / SIP Trunks (2+ vendors)</text>
+  <text x="990" y="258" text-anchor="middle" class="s">Indian numbers · CLI branding</text>
+  <text x="990" y="276" text-anchor="middle" class="s">vendor failover · answering-machine detection</text>
+
+  <rect x="430" y="320" width="740" height="200" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-dasharray="6 4"/>
+  <text x="446" y="342" font-size="13" font-weight="700" fill="#0f766e">Voice Agent Workers: Kubernetes, stateless, autoscaled on active calls (~40–60 calls per pod)</text>
+  <rect class="bx" stroke="#0d9488" x="450" y="355" width="220" height="150" rx="10"/>
+  <text x="560" y="382" text-anchor="middle" class="t">Media + VAD</text>
+  <text x="560" y="405" text-anchor="middle" class="s">RTP ↔ frames</text>
+  <text x="560" y="423" text-anchor="middle" class="s">barge-in · DTMF</text>
+  <text x="560" y="441" text-anchor="middle" class="s">noise suppression</text>
+  <text x="560" y="459" text-anchor="middle" class="s">(shop-floor noise)</text>
+  <rect class="bx" stroke="#0d9488" x="690" y="355" width="220" height="150" rx="10"/>
+  <text x="800" y="382" text-anchor="middle" class="t">Orchestrator</text>
+  <text x="800" y="405" text-anchor="middle" class="s">state machine</text>
+  <text x="800" y="423" text-anchor="middle" class="s">session in Redis</text>
+  <text x="800" y="441" text-anchor="middle" class="s">(survives pod loss)</text>
+  <text x="800" y="459" text-anchor="middle" class="s">guardrails</text>
+  <rect class="bx" stroke="#0d9488" x="930" y="355" width="220" height="150" rx="10"/>
+  <text x="1040" y="382" text-anchor="middle" class="t">Speech Pools</text>
+  <text x="1040" y="405" text-anchor="middle" class="s">STT/TTS: self-hosted</text>
+  <text x="1040" y="423" text-anchor="middle" class="s">Indic GPU pool</text>
+  <text x="1040" y="441" text-anchor="middle" class="s">+ managed API</text>
+  <text x="1040" y="459" text-anchor="middle" class="s">as overflow / fallback</text>
+
+  <rect class="bx" stroke="#7c3aed" x="430" y="540" width="740" height="90" rx="10"/>
+  <text x="800" y="568" text-anchor="middle" class="t">Voice / LLM Gateway</text>
+  <text x="800" y="589" text-anchor="middle" class="s">routing by stage and difficulty · prompt caching · rate-limit pooling · provisioned capacity</text>
+  <text x="800" y="608" text-anchor="middle" class="s">timeouts → fallback model → graceful "callback" exit · session and token limits per call</text>
+
+  <rect class="bx" stroke="#7c3aed" x="430" y="645" width="740" height="70" rx="10"/>
+  <text x="800" y="672" text-anchor="middle" class="t">Language Packs (config, not code)</text>
+  <text x="800" y="692" text-anchor="middle" class="s">per language: prompt phrasing · number/unit lexicon · TTS voice · STT model · regression test set</text>
+
+  <path class="ln" d="M370,580 H400 V255 H426" marker-end="url(#a)"/>
+  <path class="ln" d="M790,255 H806" marker-end="url(#a)"/>
+  <path class="ln" d="M990,300 V316" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln" d="M800,505 V536" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- DOMAIN -->
+  <rect x="1210" y="170" width="370" height="560" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="1226" y="194" class="band" fill="#b45309">C · DOMAIN &amp; INTEGRATION</text>
+  <rect class="bx" stroke="#d97706" x="1230" y="210" width="330" height="70" rx="10"/>
+  <text x="1395" y="237" text-anchor="middle" class="t">Retailer · Catalog services</text>
+  <text x="1395" y="257" text-anchor="middle" class="s">read-through cache, &lt;20 ms p95</text>
+  <rect class="bx" stroke="#d97706" x="1230" y="295" width="330" height="80" rx="10"/>
+  <text x="1395" y="322" text-anchor="middle" class="t">Inventory Service</text>
+  <text x="1395" y="342" text-anchor="middle" class="s">near-real-time DMS stock sync</text>
+  <text x="1395" y="360" text-anchor="middle" class="s">atomic soft-reservations (Redis)</text>
+  <rect class="bx" stroke="#d97706" x="1230" y="390" width="330" height="70" rx="10"/>
+  <text x="1395" y="417" text-anchor="middle" class="t">Recommendation API</text>
+  <text x="1395" y="437" text-anchor="middle" class="s">online re-rank using live stock</text>
+  <rect class="bx" stroke="#d97706" x="1230" y="475" width="330" height="80" rx="10"/>
+  <text x="1395" y="502" text-anchor="middle" class="t">Order Service</text>
+  <text x="1395" y="522" text-anchor="middle" class="s">idempotency key = call_id + cart hash</text>
+  <text x="1395" y="540" text-anchor="middle" class="s">outbox pattern → event bus</text>
+  <rect class="bx" stroke="#059669" x="1230" y="570" width="330" height="145" rx="10"/>
+  <text x="1395" y="597" text-anchor="middle" class="t">Integration Hub</text>
+  <text x="1395" y="618" text-anchor="middle" class="s">one adapter per distributor-system type:</text>
+  <text x="1395" y="637" text-anchor="middle" class="s">REST API · SFTP/CSV · email PDF fallback</text>
+  <text x="1395" y="656" text-anchor="middle" class="s">→ Distributor DMS · Marico SFA/CRM</text>
+  <text x="1395" y="675" text-anchor="middle" class="s">→ ticketing for complaints/escalations</text>
+  <text x="1395" y="694" text-anchor="middle" class="s">retries · dead-letter · reconciliation</text>
+  <path class="ln" d="M1170,420 H1226" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1198" y="410" text-anchor="middle" class="lbl">tools</text>
+  <path class="ln" d="M1395,555 V566" marker-end="url(#a)"/>
+
+  <!-- DATA PLATFORM -->
+  <rect x="20" y="750" width="1560" height="170" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="36" y="774" class="band" fill="#047857">D · DATA, QUALITY &amp; OPERATIONS PLATFORM</text>
+  <g>
+    <rect class="bx" stroke="#059669" x="40" y="790" width="240" height="110" rx="10"/>
+    <text x="160" y="818" text-anchor="middle" class="t">PostgreSQL</text>
+    <text x="160" y="840" text-anchor="middle" class="s">orders · tasks · tickets</text>
+    <text x="160" y="858" text-anchor="middle" class="s">partitioned by region/day</text>
+    <rect class="bx" stroke="#059669" x="295" y="790" width="240" height="110" rx="10"/>
+    <text x="415" y="818" text-anchor="middle" class="t">Kafka Event Bus</text>
+    <text x="415" y="840" text-anchor="middle" class="s">call.started · order.created</text>
+    <text x="415" y="858" text-anchor="middle" class="s">callback.requested · dnc.set</text>
+    <rect class="bx" stroke="#059669" x="550" y="790" width="240" height="110" rx="10"/>
+    <text x="670" y="818" text-anchor="middle" class="t">Object Storage</text>
+    <text x="670" y="840" text-anchor="middle" class="s">recordings · transcripts</text>
+    <text x="670" y="858" text-anchor="middle" class="s">encrypted · retention policy</text>
+    <rect class="bx" stroke="#059669" x="805" y="790" width="240" height="110" rx="10"/>
+    <text x="925" y="818" text-anchor="middle" class="t">Warehouse + BI</text>
+    <text x="925" y="840" text-anchor="middle" class="s">conversion · AOV · lines/order</text>
+    <text x="925" y="858" text-anchor="middle" class="s">by region/language/distributor</text>
+    <rect class="bx" stroke="#059669" x="1060" y="790" width="240" height="110" rx="10"/>
+    <text x="1180" y="818" text-anchor="middle" class="t">Conversation QA</text>
+    <text x="1180" y="840" text-anchor="middle" class="s">LLM-judge on 100% of calls</text>
+    <text x="1180" y="858" text-anchor="middle" class="s">human review on flagged ones</text>
+    <text x="1180" y="876" text-anchor="middle" class="s">nightly regression suite</text>
+    <rect class="bx" stroke="#dc2626" x="1315" y="790" width="245" height="110" rx="10"/>
+    <text x="1437" y="818" text-anchor="middle" class="t">Security &amp; Compliance</text>
+    <text x="1437" y="840" text-anchor="middle" class="s">DPDP Act consent · TRAI rules</text>
+    <text x="1437" y="858" text-anchor="middle" class="s">PII masking · KMS · RBAC</text>
+    <text x="1437" y="876" text-anchor="middle" class="s">immutable audit log</text>
+  </g>
+
+  <!-- humans -->
+  <rect x="20" y="940" width="1560" height="100" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="964" class="band" fill="#334155">E · HUMANS IN THE LOOP</text>
+  <text x="40" y="992" class="s">• Escalation desk (regional telecallers, now handling exceptions only): warm transfer or callback with AI summary</text>
+  <text x="40" y="1014" class="s">• Field sales reps / ASMs get complaint tickets and outlet insights · Category team gets demand and competitor signals · Ops team watches live dashboards and can pause by region</text>
+</svg>

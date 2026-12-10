@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t{font-size:16px;font-weight:700;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .x{font-size:12.5px;fill:#334155}
+      .band{font-size:14px;font-weight:700;letter-spacing:1px}
+      .lbl{font-size:12px;fill:#475569;font-style:italic}
+      .ln{stroke:#334155;stroke-width:2;fill:none}
+      .dl{stroke:#7c3aed;stroke-width:2;fill:none;stroke-dasharray:7 5}
+      .st{fill:#fff;stroke:#7c3aed;stroke-width:2}
+      .ex{fill:#fff;stroke:#dc2626;stroke-width:2}
+      .lp{fill:#fff;stroke:#d97706;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1600" height="1010" fill="#ffffff"/>
+  <text x="800" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Conversation Flow: Dialogue State Machine</text>
+  <text x="800" y="62" text-anchor="middle" class="s">The state machine sets the goal of each stage. The LLM decides how to say it. Any stage can exit to a side path.</text>
+
+  <!-- MAIN PATH -->
+  <rect x="20" y="80" width="1560" height="300" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="36" y="102" class="band" fill="#6d28d9">HAPPY PATH</text>
+
+  <rect class="st" x="40" y="115" width="260" height="90" rx="10"/>
+  <text x="170" y="143" text-anchor="middle" class="t">1 · Greet + permission</text>
+  <text x="170" y="165" text-anchor="middle" class="s">AI disclosure + recording notice</text>
+  <text x="170" y="184" text-anchor="middle" class="s">"2 minute baat kar sakte hain?"</text>
+
+  <rect class="st" x="340" y="115" width="260" height="90" rx="10"/>
+  <text x="470" y="143" text-anchor="middle" class="t">2 · Identity check</text>
+  <text x="470" y="165" text-anchor="middle" class="s">confirm shop / owner name</text>
+  <text x="470" y="184" text-anchor="middle" class="s">no history shared before this</text>
+
+  <rect class="st" x="640" y="115" width="260" height="90" rx="10"/>
+  <text x="770" y="143" text-anchor="middle" class="t">3 · Context &amp; issue check</text>
+  <text x="770" y="165" text-anchor="middle" class="s">open complaint? last delivery ok?</text>
+  <text x="770" y="184" text-anchor="middle" class="s">"stock kaisa hai?"</text>
+
+  <rect class="st" x="940" y="115" width="260" height="90" rx="10"/>
+  <text x="1070" y="143" text-anchor="middle" class="t">4 · Replenishment recall</text>
+  <text x="1070" y="165" text-anchor="middle" class="s">top-3 due SKUs (in stock only)</text>
+  <text x="1070" y="184" text-anchor="middle" class="s">anchor: "pichhli baar 12 liye the"</text>
+
+  <rect class="lp" x="1240" y="115" width="300" height="90" rx="10"/>
+  <text x="1390" y="143" text-anchor="middle" class="t">5 · Order capture loop</text>
+  <text x="1390" y="165" text-anchor="middle" class="s">SKU · pack · qty · unit · stock</text>
+  <text x="1390" y="184" text-anchor="middle" class="s">(detail in panel below)</text>
+
+  <path class="ln" d="M300,160 H336" marker-end="url(#a)"/>
+  <path class="ln" d="M600,160 H636" marker-end="url(#a)"/>
+  <path class="ln" d="M900,160 H936" marker-end="url(#a)"/>
+  <path class="ln" d="M1200,160 H1236" marker-end="url(#a)"/>
+  <path class="ln" d="M1460,205 V266" marker-end="url(#a)"/>
+
+  <rect class="st" x="1240" y="270" width="300" height="90" rx="10"/>
+  <text x="1390" y="298" text-anchor="middle" class="t">6 · Cross-sell / upsell</text>
+  <text x="1390" y="320" text-anchor="middle" class="s">max ONE, only if relevant + in stock</text>
+  <text x="1390" y="339" text-anchor="middle" class="s">refusal accepted immediately</text>
+
+  <rect class="st" x="940" y="270" width="260" height="90" rx="10"/>
+  <text x="1070" y="298" text-anchor="middle" class="t">7 · Read-back summary</text>
+  <text x="1070" y="320" text-anchor="middle" class="s">every line + total, read from</text>
+  <text x="1070" y="339" text-anchor="middle" class="s">the cart tool (not LLM memory)</text>
+
+  <rect class="st" x="640" y="270" width="260" height="90" rx="10"/>
+  <text x="770" y="298" text-anchor="middle" class="t">8 · Explicit confirmation</text>
+  <text x="770" y="320" text-anchor="middle" class="s">clear "haan, confirm" required</text>
+  <text x="770" y="339" text-anchor="middle" class="s">bound to cart version hash</text>
+
+  <rect x="340" y="270" width="260" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="470" y="298" text-anchor="middle" class="t">9 · Create order + close</text>
+  <text x="470" y="320" text-anchor="middle" class="s">JSON → DMS · order id spoken</text>
+  <text x="470" y="339" text-anchor="middle" class="s">thank + next-call expectation</text>
+
+  <rect x="40" y="270" width="260" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="170" y="298" text-anchor="middle" class="t">10 · Post-call</text>
+  <text x="170" y="320" text-anchor="middle" class="s">summary · outcome code</text>
+  <text x="170" y="339" text-anchor="middle" class="s">next call date · analytics</text>
+
+  <path class="ln" d="M1240,315 H1204" marker-end="url(#a)"/>
+  <path class="ln" d="M940,315 H904" marker-end="url(#a)"/>
+  <path class="ln" d="M640,315 H604" marker-end="url(#a)"/>
+  <path class="ln" d="M340,315 H304" marker-end="url(#a)"/>
+
+  <path class="dl" d="M770,270 V236 H1300 V209" marker-end="url(#a)"/>
+  <text x="1035" y="230" text-anchor="middle" class="lbl" fill="#6d28d9">correction / qty change / "no" → edit cart → read back AGAIN (cart hash changes)</text>
+
+  <!-- EXCEPTIONS -->
+  <rect x="20" y="400" width="1560" height="215" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="36" y="422" class="band" fill="#b91c1c">SIDE PATHS: can trigger from ANY stage (checked every turn)</text>
+
+  <g>
+    <rect class="ex" x="40" y="440" width="207" height="160" rx="10"/>
+    <text x="143" y="465" text-anchor="middle" class="t">Busy / call later</text>
+    <text x="52" y="490" class="x">• capture exact time</text>
+    <text x="52" y="510" class="x">• create callback task</text>
+    <text x="52" y="530" class="x">• no order pushing</text>
+    <text x="52" y="570" class="lbl">CS02 · surprise #6</text>
+
+    <rect class="ex" x="259" y="440" width="207" height="160" rx="10"/>
+    <text x="362" y="465" text-anchor="middle" class="t">Not interested</text>
+    <text x="271" y="490" class="x">• respect, close politely</text>
+    <text x="271" y="510" class="x">• log demand signal</text>
+    <text x="271" y="530" class="x">  (e.g. competitor promo)</text>
+    <text x="271" y="570" class="lbl">CS09 · CS19</text>
+
+    <rect class="ex" x="478" y="440" width="207" height="160" rx="10"/>
+    <text x="581" y="465" text-anchor="middle" class="t">Wrong person</text>
+    <text x="490" y="490" class="x">• apologise</text>
+    <text x="490" y="510" class="x">• disclose NOTHING</text>
+    <text x="490" y="530" class="x">• end; flag contact data</text>
+    <text x="490" y="570" class="lbl">CS15</text>
+
+    <rect class="ex" x="697" y="440" width="207" height="160" rx="10"/>
+    <text x="800" y="465" text-anchor="middle" class="t">"Don't call again"</text>
+    <text x="709" y="490" class="x">• confirm politely</text>
+    <text x="709" y="510" class="x">• set DNC flag now</text>
+    <text x="709" y="530" class="x">• planner excludes</text>
+    <text x="709" y="570" class="lbl">CS16</text>
+
+    <rect class="ex" x="916" y="440" width="207" height="160" rx="10"/>
+    <text x="1019" y="465" text-anchor="middle" class="t">Complaint</text>
+    <text x="928" y="490" class="x">• acknowledge, empathise</text>
+    <text x="928" y="510" class="x">• log ticket + escalate</text>
+    <text x="928" y="530" class="x">• continue only if</text>
+    <text x="928" y="550" class="x">  retailer wants to</text>
+    <text x="928" y="570" class="lbl">CS06 · surprise #3</text>
+
+    <rect class="ex" x="1135" y="440" width="207" height="160" rx="10"/>
+    <text x="1238" y="465" text-anchor="middle" class="t">Escalate to human</text>
+    <text x="1147" y="490" class="x">• asks for a person</text>
+    <text x="1147" y="510" class="x">• anger / frustration</text>
+    <text x="1147" y="530" class="x">• 2× unclear speech</text>
+    <text x="1147" y="550" class="x">→ rep callback + summary</text>
+    <text x="1147" y="570" class="lbl">CS10 · CS18</text>
+
+    <rect class="ex" x="1354" y="440" width="206" height="160" rx="10"/>
+    <text x="1457" y="465" text-anchor="middle" class="t">Discount / credit</text>
+    <text x="1366" y="490" class="x">• never promise</text>
+    <text x="1366" y="510" class="x">• note request</text>
+    <text x="1366" y="530" class="x">• offer rep callback</text>
+    <text x="1366" y="550" class="x">• continue the order</text>
+    <text x="1366" y="570" class="lbl">CS08</text>
+  </g>
+
+  <!-- ORDER CAPTURE LOOP DETAIL -->
+  <rect x="20" y="635" width="1560" height="355" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="36" y="657" class="band" fill="#b45309">INSIDE STAGE 5: how one order line is captured</text>
+
+  <g>
+    <rect class="lp" x="40" y="675" width="230" height="95" rx="10"/>
+    <text x="155" y="700" text-anchor="middle" class="t">a · Retailer says</text>
+    <text x="155" y="724" text-anchor="middle" class="s">"Parachute chhota wala,</text>
+    <text x="155" y="742" text-anchor="middle" class="s">do darjan bhej do"</text>
+
+    <rect class="lp" x="298" y="675" width="230" height="95" rx="10"/>
+    <text x="413" y="700" text-anchor="middle" class="t">b · LLM extracts</text>
+    <text x="413" y="724" text-anchor="middle" class="s">brand=Parachute, size=small</text>
+    <text x="413" y="742" text-anchor="middle" class="s">qty=2, unit=dozen</text>
+
+    <rect class="lp" x="556" y="675" width="230" height="95" rx="10"/>
+    <text x="671" y="700" text-anchor="middle" class="t">c · SKU resolver</text>
+    <text x="671" y="724" text-anchor="middle" class="s">"small" = 200 ml → P002/P004/P005</text>
+    <text x="671" y="742" text-anchor="middle" class="s">history → P002 likely; confirm</text>
+
+    <rect class="lp" x="814" y="675" width="230" height="95" rx="10"/>
+    <text x="929" y="700" text-anchor="middle" class="t">d · Unit normaliser</text>
+    <text x="929" y="724" text-anchor="middle" class="s">dozen → 24 pieces ✓</text>
+    <text x="929" y="742" text-anchor="middle" class="s">box / peti / case → ASK</text>
+
+    <rect class="lp" x="1072" y="675" width="230" height="95" rx="10"/>
+    <text x="1187" y="700" text-anchor="middle" class="t">e · Inventory check</text>
+    <text x="1187" y="724" text-anchor="middle" class="s">24 ≤ available at mapped</text>
+    <text x="1187" y="742" text-anchor="middle" class="s">distributor? else offer max</text>
+
+    <rect class="lp" x="1330" y="675" width="230" height="95" rx="10"/>
+    <text x="1445" y="700" text-anchor="middle" class="t">f · Cart update</text>
+    <text x="1445" y="724" text-anchor="middle" class="s">add or REPLACE the line</text>
+    <text x="1445" y="742" text-anchor="middle" class="s">value = qty × billing price</text>
+  </g>
+  <path class="ln" d="M270,722 H294" marker-end="url(#a)"/>
+  <path class="ln" d="M528,722 H552" marker-end="url(#a)"/>
+  <path class="ln" d="M786,722 H810" marker-end="url(#a)"/>
+  <path class="ln" d="M1044,722 H1068" marker-end="url(#a)"/>
+  <path class="ln" d="M1302,722 H1326" marker-end="url(#a)"/>
+
+  <g>
+    <rect x="40" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="52" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If unclear</text>
+    <text x="52" y="834" class="x">STT confidence low →</text>
+    <text x="52" y="852" class="x">"zara dobara bataiye?"</text>
+    <text x="52" y="884" class="lbl">CS18</text>
+
+    <rect x="298" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="310" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If vague</text>
+    <text x="310" y="834" class="x">"thoda zyada than last time"</text>
+    <text x="310" y="852" class="x">→ ask for a number</text>
+    <text x="310" y="884" class="lbl">CS11</text>
+
+    <rect x="556" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="568" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If several SKUs match</text>
+    <text x="568" y="834" class="x">ask pack size / variant</text>
+    <text x="568" y="852" class="x">"10 litre Saffola" → 1L or 5L?</text>
+    <text x="568" y="884" class="lbl">CS12</text>
+
+    <rect x="814" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="826" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If unit has no conversion</text>
+    <text x="826" y="834" class="x">"10 boxes" → "ek box mein</text>
+    <text x="826" y="852" class="x">kitne pieces?" never guess</text>
+    <text x="826" y="884" class="lbl">CS07 · surprise #5</text>
+
+    <rect x="1072" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1084" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If stock short / zero</text>
+    <text x="1084" y="834" class="x">offer available qty, or</text>
+    <text x="1084" y="852" class="x">one in-stock alternative</text>
+    <text x="1084" y="884" class="lbl">CS03 · CS13 · surprise #2</text>
+
+    <rect x="1330" y="790" width="230" height="110" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1342" y="812" font-size="12.5" font-weight="700" fill="#9a3412">If changed later</text>
+    <text x="1342" y="834" class="x">"10 nahi, 15 kar do" →</text>
+    <text x="1342" y="852" class="x">update line, never duplicate</text>
+    <text x="1342" y="884" class="lbl">CS04 · CS17 · surprise #4</text>
+  </g>
+  <text x="800" y="935" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Rule: the agent may ask one more question, but it never guesses a SKU, a unit, a number or stock.</text>
+  <text x="800" y="960" text-anchor="middle" class="s">Language switch (CS05 · surprise #1): the cart and state are language-neutral, so switching Hindi → English changes only how replies are worded. Context is kept.</text>
+</svg>

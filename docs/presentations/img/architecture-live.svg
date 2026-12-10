@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="1000" fill="#ffffff"/>
+<text x="800" y="40" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">Live Call Architecture</text>
+<text x="800" y="66" font-size="14" font-weight="400" fill="#334155" text-anchor="middle">Google&#x27;s live model hears and speaks. Our server still decides stock, price, cart and confirmation.</text>
+<rect x="20" y="90" width="1560" height="500" rx="14" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="40" y="118" font-size="14" font-weight="700" fill="#0f766e" text-anchor="start">A · LIVE CALL PATH</text>
+<rect x="50" y="150" width="340" height="210" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="220.0" y="180" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Browser (React)</text>
+<text x="220.0" y="205" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Microphone, 16 kHz, always on</text>
+<text x="220.0" y="225" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Echo and noise suppression</text>
+<text x="220.0" y="245" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Detects your voice and cuts Asha off</text>
+<text x="220.0" y="265" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Plays her audio, 24 kHz</text>
+<text x="220.0" y="285" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Transcript, cart, order record</text>
+<text x="220.0" y="305" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Typed replies also work</text>
+<rect x="630" y="150" width="340" height="210" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="800.0" y="180" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Our server (FastAPI)</text>
+<text x="800.0" y="205" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">/ws/live bridge</text>
+<text x="800.0" y="225" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Relays audio both ways</text>
+<text x="800.0" y="245" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Runs the tool calls</text>
+<text x="800.0" y="265" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Read-back and &#x27;yes&#x27; checks</text>
+<text x="800.0" y="285" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Saves transcript and outcome</text>
+<text x="800.0" y="305" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Streams events to the screen</text>
+<rect x="1210" y="150" width="340" height="210" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1380.0" y="180" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Gemini 3.8 Live (Google)</text>
+<text x="1380.0" y="205" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Voice: Kore</text>
+<text x="1380.0" y="225" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Hears and speaks in one model</text>
+<text x="1380.0" y="245" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Turn detection</text>
+<text x="1380.0" y="265" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Decides which tool to call</text>
+<text x="1380.0" y="285" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Sends transcripts of both sides</text>
+<line x1="390" y1="230" x2="630" y2="230" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="510.0" y="222.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">your audio</text>
+<line x1="630" y1="290" x2="390" y2="290" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="510.0" y="282.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">Asha&#x27;s audio + events</text>
+<line x1="970" y1="230" x2="1210" y2="230" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1090.0" y="222.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">audio + instructions</text>
+<line x1="1210" y1="290" x2="970" y2="290" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="1090.0" y="282.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">audio + tool calls</text>
+<rect x="430" y="420" width="740" height="140" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="800.0" y="450" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Guarded business tools (17 tools)</text>
+<text x="800.0" y="475" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Identity check · SKU resolver · Quantity and unit rules · Inventory · Recommendations</text>
+<text x="800.0" y="495" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Cart and pricing · Order confirmation · Callback · Complaint · Escalation · Do-not-call · Insights</text>
+<text x="800.0" y="515" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Code, not the AI, rejects: over-stock, unknown SKU, order without read-back and yes</text>
+<line x1="800" y1="360" x2="800" y2="420" stroke="#334155" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="880" y="395" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">tool call ⇄ result</text>
+<rect x="20" y="610" width="1560" height="160" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="638" font-size="14" font-weight="700" fill="#475569" text-anchor="start">B · TEXT FALLBACK PATH (test harness)</text>
+<rect x="50" y="665" width="270" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="185.0" y="695" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Browser speech-to-text</text>
+<text x="185.0" y="720" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">turn by turn</text>
+<rect x="355" y="665" width="270" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="490.0" y="695" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Orchestrator</text>
+<text x="490.0" y="720" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">state machine</text>
+<line x1="320" y1="705" x2="355" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="660" y="665" width="270" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="795.0" y="695" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Text LLM</text>
+<text x="795.0" y="720" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Gemini · Groq · Claude</text>
+<line x1="625" y1="705" x2="660" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="965" y="665" width="270" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="1100.0" y="695" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Same 17 tools</text>
+<text x="1100.0" y="720" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">same rules</text>
+<line x1="930" y1="705" x2="965" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1270" y="665" width="270" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="1405.0" y="695" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Text-to-speech</text>
+<text x="1405.0" y="720" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">Microsoft neural voice</text>
+<line x1="1235" y1="705" x2="1270" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="790" width="1560" height="150" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="40" y="818" font-size="14" font-weight="700" fill="#047857" text-anchor="start">C · DATA AND OUTPUTS</text>
+<rect x="50" y="835" width="340" height="85" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="220.0" y="865" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Synthetic data in SQLite</text>
+<text x="220.0" y="890" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">retailers · SKUs · history · stock</text>
+<rect x="440" y="835" width="340" height="85" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="610.0" y="865" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Call records</text>
+<text x="610.0" y="890" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">transcript · tools · outcome</text>
+<rect x="830" y="835" width="340" height="85" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="1000.0" y="865" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Order JSON</text>
+<text x="1000.0" y="890" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">confirmed orders only</text>
+<rect x="1220" y="835" width="330" height="85" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="1385.0" y="865" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Mock distributor system</text>
+<text x="1385.0" y="890" font-size="13" font-weight="400" fill="#334155" text-anchor="middle">acknowledges each order</text>
+<line x1="780" y1="877" x2="830" y2="877" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1170" y1="877" x2="1220" y2="877" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="430,520 28,520 28,877 50,877" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="230" y="510" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">reads data</text>
+<text x="800" y="975" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Guarded tools decide; the voice model only talks and listens.</text>
+</svg>

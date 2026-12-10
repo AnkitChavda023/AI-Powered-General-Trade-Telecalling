@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1220" viewBox="0 0 1600 1220" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t{font-size:16px;font-weight:700;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .b{font-size:13px;fill:#1e293b}
+      .band{font-size:14px;font-weight:700;letter-spacing:1px}
+      .lbl{font-size:12px;fill:#475569;font-style:italic}
+      .ln{stroke:#334155;stroke-width:2;fill:none}
+      .dl{stroke:#64748b;stroke-width:2;fill:none;stroke-dasharray:7 5}
+    </style>
+  </defs>
+  <rect width="1600" height="1220" fill="#ffffff"/>
+
+  <text x="800" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">AI Telecalling Agent for General Trade: System Architecture</text>
+  <text x="800" y="62" text-anchor="middle" class="s">The LLM understands and speaks. Deterministic services decide stock, price, SKU validity and confirmation.</text>
+
+  <!-- ============ BAND 1: PLANNING ============ -->
+  <rect x="20" y="80" width="1560" height="135" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="36" y="102" class="band" fill="#1d4ed8">① PRE-CALL PLANNING  (batch, before calling hours)</text>
+  <g>
+    <rect x="40" y="115" width="260" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="170" y="145" text-anchor="middle" class="t">Synthetic Data Pack</text>
+    <text x="170" y="167" text-anchor="middle" class="s">.xlsx · 7 sheets</text>
+    <text x="170" y="185" text-anchor="middle" class="s">(prod: DMS / SFA feeds)</text>
+
+    <rect x="350" y="115" width="310" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="505" y="145" text-anchor="middle" class="t">Data Loader + Quality Checks</text>
+    <text x="505" y="167" text-anchor="middle" class="s">schema · referential integrity</text>
+    <text x="505" y="185" text-anchor="middle" class="s">stale-stock &amp; DNC flags → SQLite</text>
+
+    <rect x="710" y="115" width="370" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="895" y="145" text-anchor="middle" class="t">Call Planner: "when to call?"</text>
+    <text x="895" y="167" text-anchor="middle" class="s">hard filters (DNC, stock) → priority score</text>
+    <text x="895" y="185" text-anchor="middle" class="s">due-ness · order value · cross-sell potential</text>
+
+    <rect x="1130" y="115" width="430" height="80" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1345" y="145" text-anchor="middle" class="t">Call Queue &amp; Dialer</text>
+    <text x="1345" y="167" text-anchor="middle" class="s">slot in preferred calling window · pacing</text>
+    <text x="1345" y="185" text-anchor="middle" class="s">3 retries · callbacks at exact promised time</text>
+  </g>
+  <path class="ln" d="M300,155 H346" marker-end="url(#a)"/>
+  <path class="ln" d="M660,155 H706" marker-end="url(#a)"/>
+  <path class="ln" d="M1080,155 H1126" marker-end="url(#a)"/>
+
+  <!-- ============ BAND 2: VOICE ============ -->
+  <rect x="20" y="240" width="1560" height="175" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="36" y="262" class="band" fill="#0f766e">② VOICE CHANNEL  (real-time, streaming)</text>
+
+  <rect x="40" y="280" width="230" height="120" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <text x="155" y="315" text-anchor="middle" class="t">Retailer</text>
+  <text x="155" y="340" text-anchor="middle" class="s">talks naturally in Hindi,</text>
+  <text x="155" y="358" text-anchor="middle" class="s">Tamil, Hinglish, etc.</text>
+  <text x="155" y="380" text-anchor="middle" class="lbl">synthetic numbers only</text>
+
+  <rect x="320" y="280" width="290" height="120" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <text x="465" y="312" text-anchor="middle" class="t">Telephony / WebRTC Gateway</text>
+  <text x="465" y="337" text-anchor="middle" class="s">Prototype: browser "call simulator"</text>
+  <text x="465" y="355" text-anchor="middle" class="s">(mic ↔ WebRTC/WebSocket)</text>
+  <text x="465" y="377" text-anchor="middle" class="s">Production: SIP trunk via CPaaS</text>
+
+  <rect x="660" y="272" width="900" height="136" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-dasharray="6 4"/>
+  <text x="676" y="292" font-size="13" font-weight="700" fill="#0f766e">Streaming Voice Pipeline (Pipecat-style frame pipeline)</text>
+  <rect x="676" y="302" width="200" height="94" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <text x="776" y="330" text-anchor="middle" class="t">VAD + Barge-in</text>
+  <text x="776" y="352" text-anchor="middle" class="s">end-of-turn detection</text>
+  <text x="776" y="370" text-anchor="middle" class="s">retailer can interrupt</text>
+  <text x="776" y="388" text-anchor="middle" class="s">the agent mid-sentence</text>
+
+  <rect x="896" y="302" width="320" height="94" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <text x="1056" y="330" text-anchor="middle" class="t">Speech-to-Text (STT)</text>
+  <text x="1056" y="352" text-anchor="middle" class="s">Indic + code-mixed · streaming</text>
+  <text x="1056" y="370" text-anchor="middle" class="s">language-ID per utterance</text>
+  <text x="1056" y="388" text-anchor="middle" class="s">word confidence → re-ask if low</text>
+
+  <rect x="1236" y="302" width="308" height="94" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+  <text x="1390" y="330" text-anchor="middle" class="t">Text-to-Speech (TTS)</text>
+  <text x="1390" y="352" text-anchor="middle" class="s">streaming, first audio fast</text>
+  <text x="1390" y="370" text-anchor="middle" class="s">regional voice per language</text>
+  <text x="1390" y="388" text-anchor="middle" class="s">numbers/₹ spoken naturally</text>
+
+  <path class="ln" d="M270,340 H316" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln" d="M610,340 H672" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln" d="M1345,195 V230 H465 V276" marker-end="url(#a)"/>
+  <text x="900" y="226" text-anchor="middle" class="lbl">dial next retailer (retailer_id + pre-built context)</text>
+
+  <!-- ============ BAND 3: BRAIN ============ -->
+  <rect x="20" y="440" width="1560" height="200" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="36" y="462" class="band" fill="#6d28d9">③ CONVERSATION BRAIN</text>
+
+  <rect x="40" y="475" width="560" height="150" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="320" y="502" text-anchor="middle" class="t">Conversation Orchestrator (owns the call)</text>
+  <text x="58" y="528" class="b">• Dialogue state machine: greet → verify → recall → capture → read-back → confirm</text>
+  <text x="58" y="550" class="b">• Session state: retailer, language, CART, flags, STT confidence</text>
+  <text x="58" y="572" class="b">• Latency control: filler phrases while tools run, silence timeouts</text>
+  <text x="58" y="594" class="b">• Writes the transcript, tool log and call outcome</text>
+  <text x="58" y="616" class="b" font-weight="700" fill="#6d28d9">• The order lives here as data, never only in LLM memory</text>
+
+  <rect x="650" y="475" width="500" height="150" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="900" y="502" text-anchor="middle" class="t">LLM Agent: Claude (tool use)</text>
+  <text x="668" y="528" class="b">• Understands intent, products, colloquial quantities</text>
+  <text x="668" y="550" class="b">• Replies naturally in the retailer's current language</text>
+  <text x="668" y="572" class="b">• Calls tools for every fact (stock, price, SKU)</text>
+  <text x="668" y="594" class="b">• Cached prompt: persona + policy + retailer brief</text>
+  <text x="668" y="616" class="b">• Low effort, streaming → fast first token</text>
+
+  <rect x="1200" y="475" width="360" height="150" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1380" y="502" text-anchor="middle" class="t">Policy Guardrails</text>
+  <text x="1216" y="528" class="b">• No order without read-back + clear "yes"</text>
+  <text x="1216" y="550" class="b">• Qty ≤ available stock, SKU must exist</text>
+  <text x="1216" y="572" class="b">• No discount/scheme promises</text>
+  <text x="1216" y="594" class="b">• No purchase history before identity check</text>
+  <text x="1216" y="616" class="b">• Never guess a unit or a number</text>
+
+  <path class="ln" d="M1056,396 V420 H320 V471" marker-end="url(#a)"/>
+  <text x="335" y="436" class="lbl">transcript + language + confidence</text>
+  <path class="ln" d="M560,475 V432 H1390 V400" marker-end="url(#a)"/>
+  <text x="1130" y="428" class="lbl">reply text (streamed to TTS)</text>
+  <path class="ln" d="M600,550 H646" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln" d="M1150,550 H1196" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- ============ BAND 4: TOOLS ============ -->
+  <rect x="20" y="665" width="1560" height="205" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="36" y="687" class="band" fill="#b45309">④ DOMAIN SERVICES: deterministic tools the LLM calls (strict JSON schemas)</text>
+  <g>
+    <rect x="40" y="700" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="222" y="727" text-anchor="middle" class="t">Retailer Context &amp; Identity</text>
+    <text x="222" y="750" text-anchor="middle" class="s">profile · history · prefs · verify_identity()</text>
+
+    <rect x="425" y="700" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="607" y="727" text-anchor="middle" class="t">Catalog &amp; SKU Resolver</text>
+    <text x="607" y="750" text-anchor="middle" class="s">"Parachute chhota" → candidates → clarify</text>
+
+    <rect x="810" y="700" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="992" y="727" text-anchor="middle" class="t">Quantity &amp; Unit Normaliser</text>
+    <text x="992" y="750" text-anchor="middle" class="s">darjan=12 · dedh=1.5 · box → must clarify</text>
+
+    <rect x="1195" y="700" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="1377" y="727" text-anchor="middle" class="t">Inventory Service</text>
+    <text x="1377" y="750" text-anchor="middle" class="s">mapped distributor stock · soft reservation</text>
+
+    <rect x="40" y="785" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="222" y="812" text-anchor="middle" class="t">Recommendation Engine</text>
+    <text x="222" y="835" text-anchor="middle" class="s">what · how much · when to cross-sell</text>
+
+    <rect x="425" y="785" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="607" y="812" text-anchor="middle" class="t">Order Cart &amp; Validator</text>
+    <text x="607" y="835" text-anchor="middle" class="s">add/update/remove · cart version hash</text>
+
+    <rect x="810" y="785" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="992" y="812" text-anchor="middle" class="t">Pricing &amp; Order Value</text>
+    <text x="992" y="835" text-anchor="middle" class="s">qty × distributor billing price (no LLM math)</text>
+
+    <rect x="1195" y="785" width="365" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/>
+    <text x="1377" y="812" text-anchor="middle" class="t">Outcome Writer</text>
+    <text x="1377" y="835" text-anchor="middle" class="s">order · callback · complaint · escalation · DNC</text>
+  </g>
+  <path class="ln" d="M900,625 V696" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="910" y="660" class="lbl">tool call (JSON) ⇄ tool result</text>
+
+  <!-- ============ BAND 5: DATA &amp; INTEGRATION ============ -->
+  <rect x="20" y="895" width="1560" height="270" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="36" y="917" class="band" fill="#047857">⑤ DATA, OUTPUTS &amp; INTEGRATION</text>
+
+  <rect x="40" y="932" width="300" height="100" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="190" y="960" text-anchor="middle" class="t">Operational Data Store</text>
+  <text x="190" y="983" text-anchor="middle" class="s">retailers · products · history</text>
+  <text x="190" y="1001" text-anchor="middle" class="s">inventory · preferences</text>
+  <text x="190" y="1019" text-anchor="middle" class="lbl">SQLite → PostgreSQL</text>
+
+  <rect x="380" y="932" width="330" height="100" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="545" y="960" text-anchor="middle" class="t">Call Outcomes Store</text>
+  <text x="545" y="983" text-anchor="middle" class="s">orders · callback tasks · complaints</text>
+  <text x="545" y="1001" text-anchor="middle" class="s">escalations · DNC updates</text>
+  <text x="545" y="1019" text-anchor="middle" class="s">market insights (competitor promos)</text>
+
+  <rect x="750" y="932" width="260" height="100" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="880" y="960" text-anchor="middle" class="t">Order API / DMS Adapter</text>
+  <text x="880" y="983" text-anchor="middle" class="s">idempotent JSON order</text>
+  <text x="880" y="1001" text-anchor="middle" class="s">REST · webhook · CSV/SFTP</text>
+  <text x="880" y="1019" text-anchor="middle" class="s">retry + dead-letter queue</text>
+
+  <rect x="1050" y="932" width="230" height="100" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="1165" y="965" text-anchor="middle" class="t">Distributor OMS</text>
+  <text x="1165" y="988" text-anchor="middle" class="s">order fulfilment</text>
+  <text x="1165" y="1006" text-anchor="middle" class="s">invoice · delivery</text>
+
+  <rect x="1320" y="932" width="240" height="100" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="1440" y="965" text-anchor="middle" class="t">Human Sales Rep / ASM</text>
+  <text x="1440" y="988" text-anchor="middle" class="s">escalation queue with</text>
+  <text x="1440" y="1006" text-anchor="middle" class="s">call summary + transcript</text>
+
+  <rect x="40" y="1060" width="1520" height="88" rx="10" fill="#fff" stroke="#059669" stroke-width="2"/>
+  <text x="800" y="1088" text-anchor="middle" class="t">Observability, QA &amp; Analytics</text>
+  <text x="800" y="1112" text-anchor="middle" class="s">transcripts · recordings · tool logs · per-turn latency · STT confidence · connect rate · conversion · AOV · lines/order · escalation rate</text>
+  <text x="800" y="1132" text-anchor="middle" class="s">automated scenario harness (19 dataset scenarios + 6 surprise scenarios) with an LLM-simulated retailer and pass/fail assertions</text>
+
+  <path class="ln" d="M222,857 V928" marker-end="url(#a)"/>
+  <text x="232" y="895" class="lbl">reads</text>
+  <path class="ln" d="M1377,857 V880 H545 V928" marker-end="url(#a)"/>
+  <path class="ln" d="M710,982 H746" marker-end="url(#a)"/>
+  <path class="ln" d="M1010,982 H1046" marker-end="url(#a)"/>
+  <path class="ln" d="M545,1032 V1046 H1440 V1036" marker-end="url(#a)"/>
+  <text x="1000" y="1043" text-anchor="middle" class="lbl">escalation / complaint tickets</text>
+
+  <!-- feedback loop -->
+  <path class="dl" d="M40,1000 H26 V206 H895 V199" marker-end="url(#a)"/>
+  <text x="34" y="640" class="lbl" transform="rotate(-90 34 640)">callbacks · DNC · outcomes feed the next plan</text>
+
+  <text x="800" y="1195" text-anchor="middle" class="s">Solid arrows: runtime data flow   ·   Dashed arrow: feedback loop   ·   Red box: rules the LLM cannot override</text>
+</svg>

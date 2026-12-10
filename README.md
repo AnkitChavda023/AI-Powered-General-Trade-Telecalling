@@ -1,4 +1,3 @@
-# AI-Powered General Trade Telecalling Agent
 # AI-Powered General Trade Telecalling
 
 An AI calling agent that phones kirana retailers in their own language, suggests what they need from their purchase history, and captures a confirmed, stock-checked order for the distributor.
@@ -6,7 +5,7 @@ It runs on a live voice model with guarded business tools, handles callbacks, co
 
 Built for the **Marico AI Sales Transformation build challenge**. All retailer, product and stock data is synthetic and comes from the challenge workbook.
 
-![Stores page](docs/screenshots/stores.png)
+![Stores page](docs\architecture.png)
 
 ---
 
