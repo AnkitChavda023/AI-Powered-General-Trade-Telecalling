@@ -1,0 +1,10 @@
+anthropic>=2.17.0
+openai>=1.60
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pandas>=2.2
+openpyxl>=3.1
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
+edge-tts>=7.0
